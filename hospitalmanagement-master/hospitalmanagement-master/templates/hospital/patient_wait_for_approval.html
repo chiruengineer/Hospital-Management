@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Patient</title>
+
+  <style media="screen">
+    .jumbotron {
+      margin-top: 0px;
+      margin-bottom: 0px;
+      text-align: center; /* Center align content */
+    }
+
+    .jumbotron h1 {
+      text-align: center;
+    }
+
+    .alert {
+      margin: 0px;
+    }
+
+    .logout-button {
+      background-color: #f44336; /* Red background color */
+      color: white; /* Text color */
+      padding: 10px 20px; /* Padding around the text */
+      border: none; /* Remove default border */
+      cursor: pointer; /* Cursor style on hover */
+      border-radius: 5px; /* Rounded corners */
+      text-decoration: none; /* Remove underline */
+      font-size: 16px; /* Font size */
+      transition: background-color 0.3s ease; /* Smooth background color transition */
+      display: inline-block; /* Display as inline-block to center */
+      margin-top: 20px; /* Add some top margin */
+    }
+
+    /* Hover effect */
+    .logout-button:hover {
+      background-color: #d32f2f; /* Darker red on hover */
+    }
+  </style>
+</head>
+
+<body>
+  {% include "hospital/navbar.html" %}
+  <br>
+  <br>
+
+  <div class="jumbotron">
+    <h1 class="display-4">Hello {{ request.user.first_name }}</h1>
+    <p class="lead">Your Account is not approved till now <br><br>Our Team is checking your profile <br><br> Soon your account will be confirmed !!!</p>
+    <hr class="my-4">
+    <p>Check Later</p>
+    <p class="lead">
+      <form id="logout-form" action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="logout-button">Logout For Now</button>
+      </form>
+    </p>
+  </div>
+
+  {% include "hospital/footer.html" %}
+</body>
+
+
+</html>
